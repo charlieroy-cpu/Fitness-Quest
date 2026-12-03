@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081321"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Fitness Quest</title>
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#122338;--panel2:#192f47;--line:#2b4661;--txt:#f3f7fc;--muted:#a9bbce;--cyan:#35c8f4;--lime:#a5ef52;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#142d48 0,#081321 42%);color:var(--txt);font:16px system-ui,-apple-system,sans-serif;min-height:100vh}
+header{max-width:760px;margin:auto;padding:25px 17px 14px}.kicker{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:900}h1{font-size:34px;line-height:1;margin:7px 0}header p,.muted{color:var(--muted)}main{max-width:760px;margin:auto;padding:0 13px 40px}
+nav{display:flex;gap:8px;position:sticky;top:0;background:#081321eF;padding:8px 0;z-index:2}button{font:inherit;cursor:pointer}nav button,.btn{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--txt);padding:10px 13px;font-weight:750}nav button.active,.btn.primary{background:var(--cyan);color:#04121c;border-color:var(--cyan)}
+.panel{background:linear-gradient(145deg,var(--panel),#0e1c2d);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.tag{font-size:11px;font-weight:900;letter-spacing:1px;color:var(--lime);background:#263d2b;padding:6px 9px;border-radius:99px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);border-radius:13px;padding:11px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.xpbar{height:11px;background:#263a50;border-radius:99px;overflow:hidden;margin:9px 0}.xpbar div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .2s}
+.task{display:flex;align-items:flex-start;gap:11px;border-top:1px solid #2b4056;padding:12px 1px}.task input{width:22px;height:22px;accent-color:var(--lime);flex-shrink:0;margin-top:1px}.task label{flex:1;line-height:1.35}.task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.xp{color:var(--gold);font-size:12px;font-weight:850;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.day{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.day h3{margin:0 0 4px}.day p{color:var(--muted);font-size:13px;margin:0 0 8px}.day .task{padding:8px 0}.day .task label{font-size:13px}
+.notice{border-left:3px solid var(--lime);background:#172b3e;padding:11px 13px;border-radius:0 12px 12px 0;color:var(--muted);font-size:13px;line-height:1.5}.hidden{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{font-size:14px}.toast{color:var(--lime);font-weight:750;min-height:22px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style></head><body>
+<header><div class="kicker">YOUR PERSONAL TRAINING GAME</div><h1>FITNESS QUEST <span style="color:var(--lime)">⚡</span></h1><p>Complete healthy habits, earn XP, level up.</p></header>
+<main>
+<nav><button class="active" data-tab="home">Quest</button><button data-tab="roster">Roster</button><button data-tab="rewards">Levels</button></nav>
+<section id="home">
+<div class="panel">
+ <div class="row"><div><div class="kicker">PLAYER LEVEL</div><h2 id="levelName" style="margin:4px 0">Level 1</h2></div><div style="font-size:32px">🏆</div></div>
+ <div class="xpbar"><div id="xpFill"></div></div><div class="row muted" style="font-size:12px"><span id="xpText">0 / 100 XP</span><span id="totalXp">0 total XP</span></div>
+ <div class="stats" style="margin-top:14px"><div class="stat"><strong id="levelStat">1</strong><span>LEVEL</span></div><div class="stat"><strong id="todayDone">0/0</strong><span>TODAY'S TASKS</span></div><div class="stat"><strong id="totalDone">0</strong><span>TASKS DONE</span></div></div>
+</div>
+<div class="panel"><div class="row"><div><div class="kicker" id="date"></div><h2 id="todayTitle" style="margin:5px 0">Today's quest</h2></div><span class="tag" id="todayTag">QUEST</span></div><p class="muted" id="todayDesc"></p><div id="todayTasks"></div><div class="toast" id="toast" aria-live="polite"></div></div>
+<div class="notice">XP is just a fun game score—not a measure of fitness, body shape or worth. Rest days earn XP too. Don't repeat workouts to earn extra points; take breaks and stop if you feel pain or unwell.</div>
+</section>
+<section id="roster" class="hidden"><div class="panel"><h2>Weekly quest board</h2><p class="muted">Your flexible holiday roster. You can tick tasks here or on the Quest tab.</p></div><div class="days" id="days"></div></section>
+<section id="rewards" class="hidden"><div class="panel"><h2>Level rewards</h2><p class="muted">Every 100 XP earns a level. No streaks, deadlines or lost points.</p><div id="levels"></div></div><div class="panel"><h3>Save your game</h3><p class="muted">Your XP and checkmarks are stored on this device. Export a backup before clearing browser data or changing phones.</p><div class="actions"><button class="btn primary" id="export">Export save file</button><button class="btn" id="import">Import save file</button><input id="file" type="file" accept="application/json" hidden><button class="btn" id="reset">Reset game</button></div><p class="muted" id="saveStatus"></p></div></section>
+<footer>Eat regular meals · Drink water · Sleep 8–10 hours · Recovery is part of the quest.</footer>
+</main>
+<script>
+const plans=[
+["Monday","GYM","Upper-body gym","Start with an easy warm-up. Ask gym staff to check machine setup.",["Warm up for 5–10 minutes","Chest press — 2 × 8–12","Lat pulldown — 2 × 8–12","Seated row — 2 × 8–12","Bicep curls — 2 × 8–12","Tricep pushdowns — 2 × 8–12","Shoulder press — 2 × 8–10","Cool down"]],
+["Tuesday","PARK","McTaggart Park","Walk around the reserve or take a comfortable walk up the track.",["Easy walking warm-up","Comfortable walk around the reserve","Optional gentle walk up the track","Squats — 2 × 8–10","Push-ups — 2 comfortable sets","Stretch"]],
+["Wednesday","REST","Recovery day","Rest is a real part of training, and it earns XP.",["Take a proper rest day","Optional gentle walk or mobility","Eat regular meals and drink water","Get a good night's sleep"]],
+["Thursday","GYM","Lower-body gym","Use manageable weights and controlled movements.",["Warm up for 5–10 minutes","Leg press — 2 × 8–12","Leg curl — 2 × 8–12","Leg extension — 2 × 8–12","Calf raises — 2 × 10–12","Plank — 2 comfortable holds","Cool down"]],
+["Friday","HOME","Boxing and skipping","Keep bag work controlled, wear hand protection and make sure the bag is secure.",["Easy warm-up","Short skipping intervals with rests","Short controlled punching-bag rounds","Practise relaxed footwork","Stretch and cool down"]],
+["Saturday","GYM","Full-body gym","Keep weights manageable and leave energy in reserve.",["Warm up for 5–10 minutes","Chest press — 2 × 8–12","Lat pulldown — 2 × 8–12","Goblet squat — 2 × 8–10","Seated row — 2 × 8–12","Dumbbell curls — 2 × 8–12","Cool down"]],
+["Sunday","REST","Rest day","Enjoy your day and recover for the week ahead.",["Rest and do something you enjoy","Optional gentle activity","Eat regular meals and get enough sleep"]]
+];
+const XP=10,KEY="fitnessQuestSaveV2";let save={checks:{},totalXP:0};
+try{let old=JSON.parse(localStorage.getItem(KEY)||"null");if(old&&old.checks)save=old}catch(e){}
+const today=(new Date().getDay()+6)%7;
+function has(d,i){return !!(save.checks[d]&&save.checks[d][i])}
+function countDone(){let n=0;plans.forEach((p,d)=>p[4].forEach((_,i)=>{if(has(d,i))n++}));return n}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));document.getElementById("saveStatus").textContent="Game saved on this device."}catch(e){document.getElementById("saveStatus").textContent="Storage unavailable here. Export a save file to keep your progress."}}
+function toggle(d,i,v){save.checks[d]=save.checks[d]||{};if(v&&!has(d,i)){save.checks[d][i]=true;save.totalXP+=XP;document.getElementById("toast").textContent="+"+XP+" XP earned! Nice work."; }else if(!v&&has(d,i)){delete save.checks[d][i];save.totalXP=Math.max(0,save.totalXP-XP)}persist();render()}
+function taskNode(parent,d,i,compact=false){let r=document.createElement("div");r.className="task";let c=document.createElement("input");c.type="checkbox";c.checked=has(d,i);c.id="q"+d+"_"+i;c.addEventListener("change",()=>toggle(d,i,c.checked));let l=document.createElement("label");l.htmlFor=c.id;l.textContent=plans[d][4][i];let x=document.createElement("span");x.className="xp";x.textContent=has(d,i)?"✓":`+${XP} XP`;r.append(c,l,x);parent.append(r)}
+function render(){let level=Math.floor(save.totalXP/100)+1,within=save.totalXP%100;document.getElementById("levelName").textContent="Level "+level;document.getElementById("levelStat").textContent=level;document.getElementById("xpFill").style.width=within+"%";document.getElementById("xpText").textContent=within+" / 100 XP to next level";document.getElementById("totalXp").textContent=save.totalXP+" total XP";document.getElementById("totalDone").textContent=countDone();
+let p=plans[today];document.getElementById("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});document.getElementById("todayTitle").textContent=p[2];document.getElementById("todayTag").textContent=p[1];document.getElementById("todayDesc").textContent=p[3];let h=document.getElementById("todayTasks");h.innerHTML="";p[4].forEach((_,i)=>taskNode(h,today,i));document.getElementById("todayDone").textContent=p[4].filter((_,i)=>has(today,i)).length+"/"+p[4].length;
+let days=document.getElementById("days");days.innerHTML="";plans.forEach((p,d)=>{let box=document.createElement("div");box.className="day";let h=document.createElement("h3");h.textContent=p[0]+" · "+p[1];let desc=document.createElement("p");desc.textContent=p[2];box.append(h,desc);p[4].forEach((_,i)=>taskNode(box,d,i,true));days.append(box)});
+let lv=document.getElementById("levels");lv.innerHTML="";[1,2,3,4,5,10].forEach(n=>{let line=document.createElement("div");line.className="task";line.textContent="Level "+n+" — "+((n-1)*100)+" XP";let state=document.createElement("span");state.className="xp";state.textContent=level>=n?"UNLOCKED":((n-1)*100-save.totalXP)+" XP to go";line.append(state);lv.append(line)})}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["home","roster","rewards"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab))});
+document.getElementById("export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:"application/json"}));a.href=u;a.download="fitness-quest-save.json";a.click();URL.revokeObjectURL(u)};
+document.getElementById("import").onclick=()=>document.getElementById("file").click();document.getElementById("file").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||!x.checks||typeof x.totalXP!=="number")throw Error();save=x;persist();render()}catch(err){alert("That save file could not be read.")}e.target.value=""};
+document.getElementById("reset").onclick=()=>{if(confirm("Reset all XP and checkmarks? Export a save file first if you want a backup.")){save={checks:{},totalXP:0};persist();render()}};render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
